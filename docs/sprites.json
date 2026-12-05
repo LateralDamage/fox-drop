@@ -1,7 +1,7 @@
 {
   "season": "Chapter 7: Treasure Hunters",
-  "updated": "2026-11-15",
-  "credit": "Sprite pictures via spritecatch.com and spritechecklist.org. Sprites are made by Epic Games.",
+  "updated": "2026-12-05",
+  "credit": "Sprite pictures via spritecatch.com, spritechecklist.org and technerdiness.com. Sprites are made by Epic Games.",
   "variants": [
     {
       "id": "base",
@@ -33,11 +33,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "repete",
@@ -48,11 +46,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "barryofish",
@@ -63,11 +59,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "exmarks",
@@ -78,11 +72,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "plundarrgh",
@@ -93,11 +85,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "chester",
@@ -108,11 +98,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "wayfinder",
@@ -123,11 +111,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "kelper",
@@ -138,11 +124,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "lilsquibbly",
@@ -153,11 +137,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "lilflacko",
@@ -168,11 +150,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "liluzivertjr",
@@ -183,11 +163,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "minimiku",
@@ -198,11 +176,9 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "squiplash",
@@ -213,11 +189,22 @@
       "variants": [
         "base",
         "fortune",
-        "cursed"
-      ],
-      "soon": {
-        "gold": "2026-11-22"
-      }
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "siroscar",
+      "name": "Sir Oscar the Second",
+      "img": "sprites/siroscar.png",
+      "ability": "More Pickaxe damage, plus a quick speed boost when your Shield breaks.",
+      "where": "Beat Privateer Oscar at The Tiger's Eye (it may drop), or Buried Sprite Chests from Wanted Posters",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
     },
     {
       "id": "sweetdreams",
