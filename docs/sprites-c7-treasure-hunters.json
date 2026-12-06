@@ -1,0 +1,241 @@
+{
+  "season": "Chapter 7: Treasure Hunters",
+  "updated": "2026-12-05",
+  "credit": "Sprite pictures via spritecatch.com, spritechecklist.org and technerdiness.com. Sprites are made by Epic Games.",
+  "variants": [
+    {
+      "id": "base",
+      "name": "Base"
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune",
+      "note": "Reveals nearby chests"
+    },
+    {
+      "id": "cursed",
+      "name": "Cursed",
+      "note": "Better odds of rare Sprite variants, but water hurts you"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "note": "Triple Sprite XP from eliminations"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "halfpeeld",
+      "name": "Halfpeel'd",
+      "img": "sprites/halfpeeld.png",
+      "ability": "Marks eliminations on the map. The range grows each level.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "repete",
+      "name": "Re-Pete",
+      "img": "sprites/repete.png",
+      "ability": "Faster reloads, with a chance to get ammo back.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "barryofish",
+      "name": "Barry O'Fish",
+      "img": "sprites/barryofish.png",
+      "ability": "Uses less stamina sprinting in water. Adds a Slap effect at max level.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "exmarks",
+      "name": "Exmarks",
+      "img": "sprites/exmarks.png",
+      "ability": "Shows nearby Treasure Maps and Wanted Posters. Spawns a Treasure Map at max level.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "plundarrgh",
+      "name": "Plundarrgh",
+      "img": "sprites/plundarrgh.png",
+      "ability": "Opening chests boosts your Pickaxe and movement speed.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "chester",
+      "name": "Chester",
+      "img": "sprites/chester.png",
+      "ability": "Chests may drop extra loot, and you take no fall damage.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "wayfinder",
+      "name": "Wayfinder",
+      "img": "sprites/wayfinder.png",
+      "ability": "Shows nearby Sprites and adds extra loot to Buried Chests.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "kelper",
+      "name": "Kelper",
+      "img": "sprites/kelper.png",
+      "ability": "Heals you over time in water, more each level.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "lilsquibbly",
+      "name": "Lil' Squibbly",
+      "img": "sprites/lilsquibbly.png",
+      "ability": "Jump into fishing holes to catch fish and bonus loot.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "lilflacko",
+      "name": "Lil' Flacko",
+      "img": "sprites/lilflacko.png",
+      "ability": "Landing makes a shockwave that knocks opponents back.",
+      "where": "Dropped by the A$AP Rocky boss on Crossbones Isle, or buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "liluzivertjr",
+      "name": "Lil' Uzi Vert Jr.",
+      "img": "sprites/liluzivertjr.webp",
+      "ability": "Creates a Chug Splash when you restore shields. The cooldown gets shorter each level.",
+      "where": "Dropped by the Lil Uzi Vert boss at his stronghold on Crossbones Isle, or buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "minimiku",
+      "name": "Mini Miku",
+      "img": "sprites/minimiku.png",
+      "ability": "Gives you a Friendship Bubble when you emote with another player.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "squiplash",
+      "name": "Squiplash",
+      "img": "sprites/squiplash.png",
+      "ability": "Drops a Healing Smoke Bomb when your health gets low.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "siroscar",
+      "name": "Sir Oscar the Second",
+      "img": "sprites/siroscar.png",
+      "ability": "More Pickaxe damage, plus a quick speed boost when your Shield breaks.",
+      "where": "Beat Privateer Oscar at The Tiger's Eye (it may drop), or Buried Sprite Chests from Wanted Posters",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "sweetdreams",
+      "name": "Sweet Dreams",
+      "img": "sprites/sweetdreams.png",
+      "ability": "A random item each level-up, and Mythic loot at max level.",
+      "where": "Buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base"
+      ]
+    },
+    {
+      "id": "transpondersnail",
+      "name": "Transponder Snail",
+      "img": "sprites/transpondersnail.png",
+      "ability": "Extra resources when you pick them up, more each level. Teammates with this Sprite get some too.",
+      "where": "Chance to drop from the Buggy boss at Buggy's Beachhead on Crossbones Isle, or buried Sprite Chests: tear down a Wanted Poster, follow the map, dig it up",
+      "variants": [
+        "base"
+      ]
+    },
+    {
+      "id": "zee",
+      "name": "Zee",
+      "img": "sprites/zee.png",
+      "ability": "Gives you Zero Point Dash charges that recharge on their own.",
+      "where": "Secret rare: turns up very rarely in chests (a Lucky Locator helps), or trade for it. It only shows in the in-game list once you have it",
+      "variants": [
+        "base"
+      ]
+    }
+  ],
+  "upcoming": []
+}

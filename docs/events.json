@@ -1,13 +1,5 @@
 {
   "_help": "Fox Drop live events. Use \"start\" (UTC, e.g. 2026-10-31T18:00:00Z) when the time is known, or \"date\" (YYYY-MM-DD) when only the day is. Add \"end\" (UTC) for something that lasts, like a Power Hour: it stays live and counts down to the end, with a 15-minutes-left alert. Each id must be unique; changing an event's time sends a 'new time' alert. Past events drop off by themselves.",
-  "updated": "2026-12-05",
-  "events": [
-    {
-      "id": "out-of-time-finale-2026-12-05",
-      "title": "Out of Time — Chapter 7 finale",
-      "start": "2026-12-05T19:00:00Z",
-      "note": "Live event at 2 PM ET. Doors open at 1:20 PM ET, so jump in early. Chapter 8 starts after it, following some downtime.",
-      "link": "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5"
-    }
-  ]
+  "updated": "2026-12-06",
+  "events": []
 }
