@@ -167,36 +167,36 @@
       "name": "Air",
       "ability": "Run faster, jump higher and take no fall damage. Returning Sprite.",
       "where": "Returning Sprite coming back on Dec 12",
-      "variants": [
-        "base"
-      ]
+      "soon": {
+        "base": "2026-12-12"
+      }
     },
     {
       "id": "seven",
       "name": "Seven",
       "ability": "Your whole squad can see enemy footsteps. Returning Sprite.",
       "where": "Returning Sprite coming back on Dec 12",
-      "variants": [
-        "base"
-      ]
+      "soon": {
+        "base": "2026-12-12"
+      }
     },
     {
       "id": "aura",
       "name": "Aura",
       "ability": "Gives you a Shock Rock charge after you deal enough damage. Returning Sprite.",
       "where": "Returning Sprite coming back on Dec 12",
-      "variants": [
-        "base"
-      ]
+      "soon": {
+        "base": "2026-12-12"
+      }
     },
     {
       "id": "zeropoint",
       "name": "Zero Point",
       "ability": "Pops a little shield bubble when you use a healing item on yourself. Returning Sprite.",
       "where": "Returning Sprite coming back on Dec 12",
-      "variants": [
-        "base"
-      ]
+      "soon": {
+        "base": "2026-12-12"
+      }
     }
   ]
 }
