@@ -23,6 +23,9 @@
       "id": "fin",
       "name": "Fin",
       "img": "sprites/fin.webp",
+      "imgs": {
+        "infinite": "sprites/fin-infinite.webp"
+      },
       "ability": "Level it up by eliminating other Infinites. At max level you can carry two Infinite-rarity items while you are an Infinite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -34,6 +37,10 @@
       "id": "nox",
       "name": "Nox",
       "img": "sprites/nox.webp",
+      "imgs": {
+        "infinite": "sprites/nox-infinite.webp",
+        "outoftime": "sprites/nox-outoftime.webp"
+      },
       "ability": "Makes all your cooldowns and recharge times shorter.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -46,6 +53,9 @@
       "id": "stitchup",
       "name": "Stitchup",
       "img": "sprites/stitchup.webp",
+      "imgs": {
+        "infinite": "sprites/stitchup-infinite.webp"
+      },
       "ability": "Healing items you use heal you more.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -57,6 +67,9 @@
       "id": "fixem",
       "name": "Fixem",
       "img": "sprites/fixem.webp",
+      "imgs": {
+        "infinite": "sprites/fixem-infinite.webp"
+      },
       "ability": "Vehicles you ride have more health and use fuel more slowly.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -68,6 +81,9 @@
       "id": "dirk",
       "name": "Dirk",
       "img": "sprites/dirk.webp",
+      "imgs": {
+        "infinite": "sprites/dirk-infinite.webp"
+      },
       "ability": "Makes you invisible for a few seconds after you crouch.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -79,6 +95,9 @@
       "id": "maddival",
       "name": "Maddival",
       "img": "sprites/maddival.webp",
+      "imgs": {
+        "infinite": "sprites/maddival-infinite.webp"
+      },
       "ability": "Pops a little shield bubble when your shield breaks.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -90,6 +109,9 @@
       "id": "specks",
       "name": "Specks",
       "img": "sprites/specks.webp",
+      "imgs": {
+        "infinite": "sprites/specks-infinite.webp"
+      },
       "ability": "Shares some of the Sprite XP you earn with the other Sprites in your inventory.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -101,6 +123,9 @@
       "id": "burdie",
       "name": "Burdie",
       "img": "sprites/burdie.webp",
+      "imgs": {
+        "infinite": "sprites/burdie-infinite.webp"
+      },
       "ability": "Shares some of your healing with nearby squadmates.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -112,6 +137,9 @@
       "id": "durrry",
       "name": "Durrry",
       "img": "sprites/durrry.webp",
+      "imgs": {
+        "infinite": "sprites/durrry-infinite.webp"
+      },
       "ability": "Helps you find food in containers, and food heals you more.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -123,6 +151,9 @@
       "id": "cammo",
       "name": "Cammo",
       "img": "sprites/cammo.webp",
+      "imgs": {
+        "infinite": "sprites/cammo-infinite.webp"
+      },
       "ability": "Gives you ammo every time you level up. At max level, you get ammo on every elimination.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
@@ -198,5 +229,6 @@
         "base": "2026-12-12"
       }
     }
-  ]
+  ],
+  "_imgs_help": "imgs maps a variant id to its own picture (same relative paths as img, which is the Base picture). Optional; apps from 1.6.5 show them on the chips."
 }
