@@ -5,6 +5,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -52,6 +61,8 @@ private fun variantColor(id: String) = when (id) {
     "treat" -> Color(0xFFFF8A3D)
     "fortune" -> Color(0xFF2FD3B5)
     "cursed" -> Color(0xFFD65DB1)
+    "infinite" -> Color(0xFFF07AD8)
+    "outoftime" -> Color(0xFF9D7BFF)
     else -> Sky
 }
 
@@ -120,6 +131,8 @@ private fun SpriteCard(s: Sprite, names: Map<String, SpriteVariant>, got: Set<St
     val count = s.variants.count { "${s.id}:$it" in got }
     val done = s.variants.isNotEmpty() && count == s.variants.size
     val comingSoon = s.variants.isEmpty() && s.locked.isNotEmpty()
+    var gallery by remember { mutableStateOf(false) }
+    if (gallery) SpriteGallery(s, names, got, onClose = { gallery = false })
     Card(
         colors = CardDefaults.cardColors(containerColor = Panel),
         border = if (done) BorderStroke(2.dp, Color(0xFFE8C02A)) else null,
@@ -128,8 +141,8 @@ private fun SpriteCard(s: Sprite, names: Map<String, SpriteVariant>, got: Set<St
             Row(verticalAlignment = Alignment.Top) {
                 if (s.img.isNotBlank()) {
                     AsyncImage(
-                        model = s.img, contentDescription = "${s.name} Sprite",
-                        modifier = Modifier.size(64.dp).padding(end = 10.dp),
+                        model = s.img, contentDescription = "${s.name} Sprite, tap to see every version",
+                        modifier = Modifier.padding(end = 10.dp).size(64.dp).clip(RoundedCornerShape(10.dp)).clickable { gallery = true },
                     )
                 }
                 Column(Modifier.weight(1f)) {
@@ -150,30 +163,92 @@ private fun SpriteCard(s: Sprite, names: Map<String, SpriteVariant>, got: Set<St
                     val key = "${s.id}:$v"
                     val have = key in got
                     val c = variantColor(v)
-                    Text(
-                        (if (have) "✓ " else "") + (names[v]?.name ?: v),
-                        fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                        color = if (have) Night else c,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
                             .background(if (have) c else Color.Transparent)
                             .border(2.dp, c, RoundedCornerShape(50))
                             .clickable { onToggle(key) }
-                            .padding(horizontal = 12.dp, vertical = 7.dp),
-                    )
+                            .padding(start = if (s.imgFor(v).isNotBlank()) 4.dp else 12.dp, end = 12.dp, top = 3.dp, bottom = 3.dp),
+                    ) {
+                        ChipPicture(s.imgFor(v))
+                        Text(
+                            (if (have) "✓ " else "") + (names[v]?.name ?: v),
+                            fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (have) Night else c,
+                            modifier = Modifier.padding(vertical = 4.dp),
+                        )
+                    }
                 }
                 // Not out yet: dimmed, not tappable, with the release day.
                 s.locked.forEach { (v, day) ->
                     val c = variantColor(v).copy(alpha = 0.45f)
-                    Text(
-                        "🔒 ${names[v]?.name ?: v} · $day",
-                        fontSize = 13.sp, fontWeight = FontWeight.Bold, color = c,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
                             .border(2.dp, c, RoundedCornerShape(50))
-                            .padding(horizontal = 12.dp, vertical = 7.dp),
-                    )
+                            .padding(start = if (s.imgFor(v).isNotBlank()) 4.dp else 12.dp, end = 12.dp, top = 3.dp, bottom = 3.dp),
+                    ) {
+                        ChipPicture(s.imgFor(v), alpha = 0.45f)
+                        Text(
+                            "🔒 ${names[v]?.name ?: v} · $day",
+                            fontSize = 13.sp, fontWeight = FontWeight.Bold, color = c, modifier = Modifier.padding(vertical = 4.dp),
+                        )
+                    }
                 }
+            }
+        }
+    }
+}
+
+/** A small picture of one form at the start of its chip; nothing when that form has no picture. */
+@Composable
+private fun ChipPicture(url: String, alpha: Float = 1f) {
+    if (url.isBlank()) return
+    AsyncImage(url, null, Modifier.padding(end = 6.dp).size(28.dp).clip(CircleShape).background(Night.copy(alpha = 0.35f)), alpha = alpha)
+}
+
+/** Tapping a Sprite's picture shows every form of it big, with a tick on the ones already collected. Tap to close. */
+@Composable
+private fun SpriteGallery(s: Sprite, names: Map<String, SpriteVariant>, got: Set<String>, onClose: () -> Unit) {
+    val forms = (s.variants + s.locked.keys).filter { s.imgFor(it).isNotBlank() }.ifEmpty { listOf("base") }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Card(
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = Panel),
+            modifier = Modifier.fillMaxWidth().padding(16.dp).clickable(onClick = onClose),
+        ) {
+            Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
+                Text(s.name, fontWeight = FontWeight.Black, fontSize = 22.sp)
+                Text(if (forms.size == 1) "Only one picture so far" else "Every version", fontSize = 13.sp, color = Faint)
+                Spacer(Modifier.height(12.dp))
+                // Two to a row (one big picture when there's only one); an odd one out keeps its half width.
+                forms.chunked(if (forms.size == 1) 1 else 2).forEach { row -> Row(
+                    Modifier.padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    row.forEach { v ->
+                        val c = variantColor(v)
+                        val have = "${s.id}:$v" in got
+                        val day = s.locked[v]
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(
+                                Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp))
+                                    .background(Brush.verticalGradient(listOf(c.copy(alpha = 0.55f), c.copy(alpha = 0.12f)))),
+                            ) {
+                                AsyncImage(
+                                    s.imgFor(v).ifBlank { s.img }, "${s.name} ${names[v]?.name ?: v}",
+                                    Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit, alpha = if (day != null) 0.45f else 1f,
+                                )
+                            }
+                            Text(
+                                (if (have) "✓ " else if (day != null) "🔒 " else "") + (names[v]?.name ?: v) + (day?.let { " · $it" } ?: ""),
+                                fontWeight = FontWeight.Bold, fontSize = 14.sp, color = c, modifier = Modifier.padding(top = 6.dp),
+                            )
+                        }
+                    }
+                    if (row.size == 1 && forms.size > 1) Spacer(Modifier.weight(1f))
+                } }
             }
         }
     }

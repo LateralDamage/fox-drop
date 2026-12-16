@@ -258,7 +258,9 @@ async function loadSprites() {
   // "img" is relative to sprites.json (the pictures sit next to it on the Pages site)
   // "upcoming" holds whole Sprites that aren't out yet (older app versions ignore it)
   const list = { ...j, sprites: [...j.sprites.map((s) => ({ ...s, variants: s.variants || all })), ...(j.upcoming || []).map((s) => ({ ...s, variants: s.variants || [] }))]
-    .map((s) => ({ ...s, img: s.img ? new URL(s.img, SPRITES_URL).href : '' })) };
+    .map((s) => ({ ...s, img: s.img ? new URL(s.img, SPRITES_URL).href : '',
+      // "imgs" maps a variant to its own picture (Base uses "img")
+      imgs: Object.fromEntries(Object.entries(s.imgs || {}).filter(([, p]) => p).map(([v, p]) => [v, new URL(p, SPRITES_URL).href])) })) };
   save('spriteList', list);
   return list;
 }
@@ -275,6 +277,31 @@ function spriteForms(s, order) {
   const locked = soon.filter(([v]) => !open.includes(v)).sort(([a], [b]) => rank(a) - rank(b))
     .map(([v, d]) => [v, new Date(releaseAt(d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })]);
   return { ...s, variants, locked };
+}
+
+function spriteImg(s, v) { return (s.imgs || {})[v] || (v === 'base' ? s.img : ''); }
+function chipPic(s, v) { const u = spriteImg(s, v); return u ? `<img class="chip-pic" src="${esc(u)}" alt="" loading="lazy">` : ''; }
+
+// Clicking a Sprite's picture shows every form of it big; click anywhere to close.
+function openSpriteGallery(id) {
+  const list = state.sprites.value;
+  const raw = list?.sprites.find((x) => x.id === id);
+  if (!raw) return;
+  const order = list.variants.map((v) => v.id);
+  const names = Object.fromEntries(list.variants.map((v) => [v.id, v.name]));
+  const s = spriteForms(raw, order);
+  const locked = Object.fromEntries(s.locked);
+  let forms = [...s.variants, ...s.locked.map(([v]) => v)].filter((v) => spriteImg(s, v));
+  if (!forms.length) forms = ['base'];
+  openDialog(() => `<div class="stack"><h2 style="margin:0">${esc(s.name)}</h2>
+    <div class="faint small">${forms.length === 1 ? 'Only one picture so far' : 'Every version'}</div>
+    <div class="sprite-gallery${forms.length === 1 ? ' one' : ''}">${forms.map((v) => {
+      const c = SPRITE_COLORS[v] || 'var(--sky)';
+      const mark = state.spritesGot.has(`${s.id}:${v}`) ? '✓ ' : locked[v] ? '🔒 ' : '';
+      return `<figure style="--c:${c}"><img src="${esc(spriteImg(s, v) || s.img)}" alt="${esc(s.name + ' ' + (names[v] || v))}"${locked[v] ? ' style="opacity:.45"' : ''}>
+        <figcaption>${mark}${esc(names[v] || v)}${locked[v] ? ' · ' + esc(locked[v]) : ''}</figcaption></figure>`;
+    }).join('')}</div></div>`);
+  dialog.onclick = () => { dialog.onclick = null; closeDialog(); };
 }
 
 function toggleSprite(key) {
@@ -629,7 +656,7 @@ function renderWishlist() {
   </div>`;
 }
 
-const SPRITE_COLORS = { base: 'var(--sky)', gold: '#E8C02A', cheat: '#B57BFF', loot: '#4CD18A', bounty: '#FF6B6B', treat: '#FF8A3D', fortune: '#2FD3B5', cursed: '#D65DB1' };
+const SPRITE_COLORS = { base: 'var(--sky)', gold: '#E8C02A', cheat: '#B57BFF', loot: '#4CD18A', bounty: '#FF6B6B', treat: '#FF8A3D', fortune: '#2FD3B5', cursed: '#D65DB1', infinite: '#F07AD8', outoftime: '#9D7BFF' };
 
 function renderSprites() {
   const load = state.sprites;
@@ -662,7 +689,7 @@ function renderSprites() {
       const comingSoon = !s.variants.length && s.locked.length;
       return `<div class="card sprite${done ? ' done' : ''}">
         <div class="row" style="align-items:flex-start;gap:10px">
-          ${s.img ? `<img class="sprite-pic" src="${esc(s.img)}" alt="${esc(s.name)} Sprite" width="64" height="64" loading="lazy">` : ''}
+          ${s.img ? `<img class="sprite-pic" src="${esc(s.img)}" alt="${esc(s.name)} Sprite" title="See every version" width="64" height="64" loading="lazy" data-sprite-gallery="${esc(s.id)}">` : ''}
           <div class="grow">
             <div class="row"><b class="grow" style="font-size:18px">${esc(s.name)}</b><b style="color:${done ? '#E8C02A' : 'var(--faint)'}">${comingSoon ? '🔒 ' + esc(s.locked[0][1]) : done ? '🏆 all ' + s.variants.length : n + ' / ' + s.variants.length}</b></div>
             ${s.ability ? `<div>${esc(s.ability)}</div>` : ''}
@@ -672,8 +699,8 @@ function renderSprites() {
         <div class="chips">${s.variants.map((v) => {
           const key = `${s.id}:${v}`;
           const on = got.has(key);
-          return `<button class="chip${on ? ' on' : ''}" style="--c:${SPRITE_COLORS[v] || 'var(--sky)'}" data-sprite="${esc(key)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(names[v] || v)}</button>`;
-        }).join('')}${s.locked.map(([v, day]) => `<span class="chip locked" style="--c:${SPRITE_COLORS[v] || 'var(--sky)'}" title="Not out yet">🔒 ${esc(names[v] || v)} · ${esc(day)}</span>`).join('')}</div>
+          return `<button class="chip${on ? ' on' : ''}" style="--c:${SPRITE_COLORS[v] || 'var(--sky)'}" data-sprite="${esc(key)}" aria-pressed="${on}">${chipPic(s, v)}${on ? '✓ ' : ''}${esc(names[v] || v)}</button>`;
+        }).join('')}${s.locked.map(([v, day]) => `<span class="chip locked" style="--c:${SPRITE_COLORS[v] || 'var(--sky)'}" title="Not out yet">${chipPic(s, v)}🔒 ${esc(names[v] || v)} · ${esc(day)}</span>`).join('')}</div>
       </div>`;
     }).join('')}</div>
     <p class="faint small">Click a version when you've collected it. ${esc(notes)} List updated ${esc(list.updated)}.${list.credit ? ' ' + esc(list.credit) : ''} Your checklist is saved in this browser only.</p>
@@ -1152,6 +1179,8 @@ function settingsDialog() {
 // ---------- wiring ----------
 
 main.addEventListener('click', (e) => {
+  const pic = e.target.closest('[data-sprite-gallery]');
+  if (pic) { openSpriteGallery(pic.dataset.spriteGallery); return; }
   const chip = e.target.closest('[data-sprite]');
   if (chip) { toggleSprite(chip.dataset.sprite); return; }
   const need = e.target.closest('[data-sprites-need]');

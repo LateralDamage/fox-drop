@@ -167,4 +167,13 @@ dialog.map-dialog { width: min(1000px, calc(100vw - 32px)); }
 /* Link-your-phone QR */
 .qr-box { background: #fff; border-radius: 14px; padding: 10px; width: min(280px, 100%); margin: 8px auto; }
 .qr-box svg { display: block; width: 100%; height: auto; }
-.sprite-pic { width: 64px; height: 64px; object-fit: contain; flex: none; }
+.sprite-pic { width: 64px; height: 64px; object-fit: contain; flex: none; cursor: zoom-in; border-radius: 10px; }
+.chip { display: inline-flex; align-items: center; }
+.chip:has(.chip-pic) { padding-left: 4px; }
+.chip-pic { width: 28px; height: 28px; object-fit: contain; border-radius: 50%; background: rgba(18, 11, 46, .35); margin-right: 6px; }
+.sprite-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sprite-gallery.one { grid-template-columns: 1fr; }
+.sprite-gallery figure { margin: 0; text-align: center; }
+.sprite-gallery img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; padding: 6px; box-sizing: border-box;
+  background: linear-gradient(color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
+.sprite-gallery figcaption { color: var(--c); font-weight: 700; margin-top: 6px; }

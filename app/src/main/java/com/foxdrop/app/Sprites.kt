@@ -23,12 +23,15 @@ private const val SITE = "https://lateraldamage.github.io/fox-drop/"
 /**
  * One Sprite family; [variants] are the variant ids it comes in that can be collected now (most have all of them).
  * [locked] maps a variant that isn't out yet to its release day ("Nov 7"); those show as lock chips and don't count.
- * [img] is blank when there's no picture.
+ * [img] is blank when there's no picture; it is the Base form. [imgs] holds pictures of other forms by variant id.
  */
 data class Sprite(
     val id: String, val name: String, val ability: String, val where: String, val variants: List<String>, val img: String = "",
-    val locked: Map<String, String> = emptyMap(),
-)
+    val locked: Map<String, String> = emptyMap(), val imgs: Map<String, String> = emptyMap(),
+) {
+    /** The picture for one form: its own if sprites.json has one, the Base picture for Base, else none. */
+    fun imgFor(variant: String): String = imgs[variant] ?: if (variant == "base") img else ""
+}
 
 data class SpriteList(
     val season: String, val updated: String, val variants: List<SpriteVariant>, val sprites: List<Sprite>, val credit: String = "",
@@ -56,8 +59,11 @@ data class SpriteList(
                 return Sprite(
                     s.getString("id"), s.getString("name"), s.optString("ability"), s.optString("where"),
                     all.filter { it in have } + have.filter { it !in all }.distinct(),
-                    s.optString("img").let { if (it.isBlank() || it.startsWith("http")) it else SITE + it },
+                    site(s.optString("img")),
                     all.filter { it in locked }.associateWith { locked.getValue(it) } + locked.filterKeys { it !in all },
+                    // "imgs" (1.6.5) maps a variant to its own picture; older versions ignore it and show only "img".
+                    s.optJSONObject("imgs")?.let { m -> m.keys().asSequence().associateWith { site(m.getString(it)) } }
+                        .orEmpty().filterValues { it.isNotBlank() },
                 )
             }
             fun JSONArray?.sprites(default: List<String>) =
@@ -67,6 +73,8 @@ data class SpriteList(
         }
     }
 }
+
+private fun site(path: String) = if (path.isBlank() || path.startsWith("http")) path else SITE + path
 
 /** A UTC instant like 2026-11-07T14:00:00Z, or a plain date meaning local midnight (same rule as config.json). */
 private fun releaseAt(s: String): Long? =
