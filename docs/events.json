@@ -1,5 +1,22 @@
 {
   "_help": "Fox Drop live events. Use \"start\" (UTC, e.g. 2026-10-31T18:00:00Z) when the time is known, or \"date\" (YYYY-MM-DD) when only the day is. Add \"end\" (UTC) for something that lasts, like a Power Hour: it stays live and counts down to the end, with a 15-minutes-left alert. Each id must be unique; changing an event's time sends a 'new time' alert. Past events drop off by themselves.",
-  "updated": "2026-12-06",
-  "events": []
+  "updated": "2026-12-18",
+  "events": [
+    {
+      "id": "power-hour-2026-12-19a",
+      "title": "Infinite Hours",
+      "start": "2026-12-19T19:00:00Z",
+      "note": "Runs 2-4 PM ET. More Infinite Sprites and double XP, per spritechecklist.org. Epic has not said more yet.",
+      "link": "https://spritechecklist.org/whats-new/",
+      "end": "2026-12-19T21:00:00Z"
+    },
+    {
+      "id": "power-hour-2026-12-19b",
+      "title": "Infinite Hours",
+      "start": "2026-12-20T02:00:00Z",
+      "note": "Runs 9-11 PM ET. More Infinite Sprites and double XP, per spritechecklist.org. Epic has not said more yet.",
+      "link": "https://spritechecklist.org/whats-new/",
+      "end": "2026-12-20T04:00:00Z"
+    }
+  ]
 }

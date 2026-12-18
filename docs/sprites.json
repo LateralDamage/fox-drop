@@ -1,6 +1,6 @@
 {
   "season": "Chapter 8: Infinite",
-  "updated": "2026-12-06",
+  "updated": "2026-12-18",
   "credit": "Sprite pictures via spritechecklist.org. Sprites are made by Epic Games.",
   "variants": [
     {
@@ -16,6 +16,18 @@
       "id": "outoftime",
       "name": "Out of Time",
       "note": "Special event form of Nox with the same Sprite Dust bonus as Infinite"
+    },
+    {
+      "id": "gold",
+      "name": "Gold"
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune"
+    },
+    {
+      "id": "cursed",
+      "name": "Cursed"
     }
   ],
   "sprites": [
@@ -190,45 +202,164 @@
       "variants": [
         "base"
       ]
-    }
-  ],
-  "upcoming": [
+    },
     {
       "id": "air",
       "name": "Air",
-      "ability": "Run faster, jump higher and take no fall damage. Returning Sprite.",
-      "where": "Returning Sprite coming back on Dec 12",
-      "soon": {
-        "base": "2026-12-12"
-      }
+      "img": "sprites/air.webp",
+      "ability": "Run faster and jump higher while sprinting, with no fall damage. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
     },
     {
       "id": "seven",
       "name": "Seven",
+      "img": "sprites/seven.webp",
       "ability": "Your whole squad can see enemy footsteps. Returning Sprite.",
-      "where": "Returning Sprite coming back on Dec 12",
-      "soon": {
-        "base": "2026-12-12"
-      }
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
     },
     {
       "id": "aura",
       "name": "Aura",
+      "img": "sprites/aura.webp",
       "ability": "Gives you a Shock Rock charge after you deal enough damage. Returning Sprite.",
-      "where": "Returning Sprite coming back on Dec 12",
-      "soon": {
-        "base": "2026-12-12"
-      }
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
     },
     {
       "id": "zeropoint",
       "name": "Zero Point",
+      "img": "sprites/zeropoint.webp",
       "ability": "Pops a little shield bubble when you use a healing item on yourself. Returning Sprite.",
-      "where": "Returning Sprite coming back on Dec 12",
-      "soon": {
-        "base": "2026-12-12"
-      }
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
+    },
+    {
+      "id": "pepp",
+      "name": "Pepp",
+      "img": "sprites/pepp.webp",
+      "ability": "Gives you the Spicy Pepper effect, so you sprint faster.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "infinite"
+      ]
+    },
+    {
+      "id": "chiri",
+      "name": "Chiri",
+      "img": "sprites/chiri.webp",
+      "ability": "You get back up faster when knocked, and you revive teammates faster.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "infinite"
+      ]
+    },
+    {
+      "id": "snowbud",
+      "name": "Snowbud",
+      "img": "sprites/snowbud.webp",
+      "ability": "Makes you slide faster.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "infinite"
+      ]
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "img": "sprites/glitch.webp",
+      "ability": "Upgrades a random item in your inventory each time it levels up.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "infinite"
+      ]
+    },
+    {
+      "id": "halfpeeld",
+      "name": "Halfpeel'd",
+      "img": "sprites/halfpeeld.png",
+      "ability": "Marks eliminations on the map. The detection radius grows with each level. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ]
+    },
+    {
+      "id": "barryofish",
+      "name": "Barry O'Fish",
+      "img": "sprites/barryofish.png",
+      "ability": "Uses less sprint stamina in water. Gives you Slap at max level. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ]
+    },
+    {
+      "id": "chester",
+      "name": "Chester",
+      "img": "sprites/chester.png",
+      "ability": "Gives a chance at extra Treasure Chest loot and cancels fall damage. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ]
+    },
+    {
+      "id": "lilsquibbly",
+      "name": "Lil' Squibbly",
+      "img": "sprites/lilsquibbly.png",
+      "ability": "Jumping into a fishing hole fishes it for bonus loot. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base",
+        "gold",
+        "fortune",
+        "cursed"
+      ]
+    },
+    {
+      "id": "sweetdreams",
+      "name": "Sweet Dreams",
+      "img": "sprites/sweetdreams.png",
+      "ability": "Gives a random item at each level and bursts with Mythic loot at max level. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
+    },
+    {
+      "id": "zee",
+      "name": "Zee",
+      "img": "sprites/zee.png",
+      "ability": "Gives you Zero Point dash charges that come back over time. Returning Sprite.",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "variants": [
+        "base"
+      ]
     }
   ],
+  "upcoming": [],
   "_imgs_help": "imgs maps a variant id to its own picture (same relative paths as img, which is the Base picture). Optional; apps from 1.6.5 show them on the chips."
 }
