@@ -1,6 +1,6 @@
 {
   "season": "Chapter 8: Infinite",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "credit": "Sprite pictures via spritechecklist.org. Sprites are made by Epic Games.",
   "variants": [
     {
@@ -13,21 +13,43 @@
       "note": "Earns Sprite Dust every few seconds while you are in an Infinite POI"
     },
     {
+      "id": "frozen",
+      "name": "Frozen",
+      "note": "Better chance of Legendary loot in every chest you open"
+    },
+    {
       "id": "outoftime",
       "name": "Out of Time",
       "note": "Special event form of Nox with the same Sprite Dust bonus as Infinite"
     },
     {
       "id": "gold",
-      "name": "Gold"
+      "name": "Gold",
+      "note": "Like every returning Season 3 form, it earns Sprite XP 10% faster"
     },
     {
-      "id": "fortune",
-      "name": "Fortune"
+      "id": "gummy",
+      "name": "Gummy"
     },
     {
-      "id": "cursed",
-      "name": "Cursed"
+      "id": "galaxy",
+      "name": "Galaxy"
+    },
+    {
+      "id": "gem",
+      "name": "Gem"
+    },
+    {
+      "id": "holofoil",
+      "name": "Holofoil"
+    },
+    {
+      "id": "cube",
+      "name": "Cube"
+    },
+    {
+      "id": "quack",
+      "name": "Quack"
     }
   ],
   "sprites": [
@@ -36,14 +58,18 @@
       "name": "Fin",
       "img": "sprites/fin.webp",
       "imgs": {
-        "infinite": "sprites/fin-infinite.webp"
+        "infinite": "sprites/fin-infinite.webp",
+        "frozen": "sprites/fin-frozen.webp"
       },
       "ability": "Level it up by eliminating other Infinites. At max level you can carry two Infinite-rarity items while you are an Infinite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "nox",
@@ -51,13 +77,15 @@
       "img": "sprites/nox.webp",
       "imgs": {
         "infinite": "sprites/nox-infinite.webp",
-        "outoftime": "sprites/nox-outoftime.webp"
+        "outoftime": "sprites/nox-outoftime.webp",
+        "frozen": "sprites/nox-frozen.webp"
       },
       "ability": "Makes all your cooldowns and recharge times shorter.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
+      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo. Frozen Nox is the reward for mastering 12 Sprites",
       "variants": [
         "base",
         "infinite",
+        "frozen",
         "outoftime"
       ]
     },
@@ -66,112 +94,144 @@
       "name": "Stitchup",
       "img": "sprites/stitchup.webp",
       "imgs": {
-        "infinite": "sprites/stitchup-infinite.webp"
+        "infinite": "sprites/stitchup-infinite.webp",
+        "frozen": "sprites/stitchup-frozen.webp"
       },
       "ability": "Healing items you use heal you more.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "fixem",
       "name": "Fixem",
       "img": "sprites/fixem.webp",
       "imgs": {
-        "infinite": "sprites/fixem-infinite.webp"
+        "infinite": "sprites/fixem-infinite.webp",
+        "frozen": "sprites/fixem-frozen.webp"
       },
       "ability": "Vehicles you ride have more health and use fuel more slowly.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "dirk",
       "name": "Dirk",
       "img": "sprites/dirk.webp",
       "imgs": {
-        "infinite": "sprites/dirk-infinite.webp"
+        "infinite": "sprites/dirk-infinite.webp",
+        "frozen": "sprites/dirk-frozen.webp"
       },
       "ability": "Makes you invisible for a few seconds after you crouch.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "maddival",
       "name": "Maddival",
       "img": "sprites/maddival.webp",
       "imgs": {
-        "infinite": "sprites/maddival-infinite.webp"
+        "infinite": "sprites/maddival-infinite.webp",
+        "frozen": "sprites/maddival-frozen.webp"
       },
       "ability": "Pops a little shield bubble when your shield breaks.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "specks",
       "name": "Specks",
       "img": "sprites/specks.webp",
       "imgs": {
-        "infinite": "sprites/specks-infinite.webp"
+        "infinite": "sprites/specks-infinite.webp",
+        "frozen": "sprites/specks-frozen.webp"
       },
       "ability": "Shares some of the Sprite XP you earn with the other Sprites in your inventory.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "burdie",
       "name": "Burdie",
       "img": "sprites/burdie.webp",
       "imgs": {
-        "infinite": "sprites/burdie-infinite.webp"
+        "infinite": "sprites/burdie-infinite.webp",
+        "frozen": "sprites/burdie-frozen.webp"
       },
       "ability": "Shares some of your healing with nearby squadmates.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "durrry",
       "name": "Durrry",
       "img": "sprites/durrry.webp",
       "imgs": {
-        "infinite": "sprites/durrry-infinite.webp"
+        "infinite": "sprites/durrry-infinite.webp",
+        "frozen": "sprites/durrry-frozen.webp"
       },
       "ability": "Helps you find food in containers, and food heals you more.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "cammo",
       "name": "Cammo",
       "img": "sprites/cammo.webp",
       "imgs": {
-        "infinite": "sprites/cammo-infinite.webp"
+        "infinite": "sprites/cammo-infinite.webp",
+        "frozen": "sprites/cammo-frozen.webp"
       },
       "ability": "Gives you ammo every time you level up. At max level, you get ammo on every elimination.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "water",
@@ -180,8 +240,22 @@
       "ability": "Restores shields for you and nearby squadmates while you are in water. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem",
+        "holofoil",
+        "quack"
+      ],
+      "imgs": {
+        "gold": "sprites/water-gold.webp",
+        "gummy": "sprites/water-gummy.webp",
+        "galaxy": "sprites/water-galaxy.webp",
+        "gem": "sprites/water-gem.webp",
+        "holofoil": "sprites/water-holofoil.webp",
+        "quack": "sprites/water-quack.webp"
+      }
     },
     {
       "id": "ghost",
@@ -190,8 +264,18 @@
       "ability": "Makes you invisible for a short time after you reload. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "imgs": {
+        "gold": "sprites/ghost-gold.webp",
+        "gummy": "sprites/ghost-gummy.webp",
+        "galaxy": "sprites/ghost-galaxy.webp",
+        "holofoil": "sprites/ghost-holofoil.webp"
+      }
     },
     {
       "id": "peekypeely",
@@ -200,8 +284,18 @@
       "ability": "Marks nearby rare Sprite variants and enemies carrying them, but shows where you are. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "imgs": {
+        "gold": "sprites/peekypeely-gold.webp",
+        "gummy": "sprites/peekypeely-gummy.webp",
+        "galaxy": "sprites/peekypeely-galaxy.webp",
+        "holofoil": "sprites/peekypeely-holofoil.webp"
+      }
     },
     {
       "id": "air",
@@ -210,8 +304,18 @@
       "ability": "Run faster and jump higher while sprinting, with no fall damage. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "imgs": {
+        "gold": "sprites/air-gold.webp",
+        "gummy": "sprites/air-gummy.webp",
+        "galaxy": "sprites/air-galaxy.webp",
+        "holofoil": "sprites/air-holofoil.webp"
+      }
     },
     {
       "id": "seven",
@@ -220,8 +324,18 @@
       "ability": "Your whole squad can see enemy footsteps. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "holofoil"
+      ],
+      "imgs": {
+        "gold": "sprites/seven-gold.webp",
+        "gummy": "sprites/seven-gummy.webp",
+        "galaxy": "sprites/seven-galaxy.webp",
+        "holofoil": "sprites/seven-holofoil.webp"
+      }
     },
     {
       "id": "aura",
@@ -230,8 +344,18 @@
       "ability": "Gives you a Shock Rock charge after you deal enough damage. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem"
+      ],
+      "imgs": {
+        "gold": "sprites/aura-gold.webp",
+        "gummy": "sprites/aura-gummy.webp",
+        "galaxy": "sprites/aura-galaxy.webp",
+        "gem": "sprites/aura-gem.webp"
+      }
     },
     {
       "id": "zeropoint",
@@ -240,8 +364,24 @@
       "ability": "Pops a little shield bubble when you use a healing item on yourself. Returning Sprite.",
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
-        "base"
-      ]
+        "base",
+        "gold",
+        "gummy",
+        "galaxy",
+        "gem",
+        "holofoil",
+        "cube",
+        "quack"
+      ],
+      "imgs": {
+        "gold": "sprites/zeropoint-gold.webp",
+        "gummy": "sprites/zeropoint-gummy.webp",
+        "galaxy": "sprites/zeropoint-galaxy.webp",
+        "gem": "sprites/zeropoint-gem.webp",
+        "holofoil": "sprites/zeropoint-holofoil.webp",
+        "cube": "sprites/zeropoint-cube.webp",
+        "quack": "sprites/zeropoint-quack.webp"
+      }
     },
     {
       "id": "pepp",
@@ -252,7 +392,14 @@
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "imgs": {
+        "infinite": "sprites/pepp-infinite.webp",
+        "frozen": "sprites/pepp-frozen.webp"
+      },
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "chiri",
@@ -263,7 +410,14 @@
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "imgs": {
+        "infinite": "sprites/chiri-infinite.webp",
+        "frozen": "sprites/chiri-frozen.webp"
+      },
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "snowbud",
@@ -274,7 +428,14 @@
       "variants": [
         "base",
         "infinite"
-      ]
+      ],
+      "imgs": {
+        "infinite": "sprites/snowbud-infinite.webp",
+        "frozen": "sprites/snowbud-frozen.webp"
+      },
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     },
     {
       "id": "glitch",
@@ -285,79 +446,14 @@
       "variants": [
         "base",
         "infinite"
-      ]
-    },
-    {
-      "id": "halfpeeld",
-      "name": "Halfpeel'd",
-      "img": "sprites/halfpeeld.png",
-      "ability": "Marks eliminations on the map. The detection radius grows with each level. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base",
-        "gold",
-        "fortune",
-        "cursed"
-      ]
-    },
-    {
-      "id": "barryofish",
-      "name": "Barry O'Fish",
-      "img": "sprites/barryofish.png",
-      "ability": "Uses less sprint stamina in water. Gives you Slap at max level. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base",
-        "gold",
-        "fortune",
-        "cursed"
-      ]
-    },
-    {
-      "id": "chester",
-      "name": "Chester",
-      "img": "sprites/chester.png",
-      "ability": "Gives a chance at extra Treasure Chest loot and cancels fall damage. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base",
-        "gold",
-        "fortune",
-        "cursed"
-      ]
-    },
-    {
-      "id": "lilsquibbly",
-      "name": "Lil' Squibbly",
-      "img": "sprites/lilsquibbly.png",
-      "ability": "Jumping into a fishing hole fishes it for bonus loot. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base",
-        "gold",
-        "fortune",
-        "cursed"
-      ]
-    },
-    {
-      "id": "sweetdreams",
-      "name": "Sweet Dreams",
-      "img": "sprites/sweetdreams.png",
-      "ability": "Gives a random item at each level and bursts with Mythic loot at max level. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base"
-      ]
-    },
-    {
-      "id": "zee",
-      "name": "Zee",
-      "img": "sprites/zee.png",
-      "ability": "Gives you Zero Point dash charges that come back over time. Returning Sprite.",
-      "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
-      "variants": [
-        "base"
-      ]
+      ],
+      "imgs": {
+        "infinite": "sprites/glitch-infinite.webp",
+        "frozen": "sprites/glitch-frozen.webp"
+      },
+      "soon": {
+        "frozen": "2026-12-24"
+      }
     }
   ],
   "upcoming": [],

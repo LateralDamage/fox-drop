@@ -1,0 +1,42 @@
+{
+  "_help": "The Winterfest guide (apps from 1.7.0, and the web app). Shown from 'from' until the end of 'until' (plain dates, local time). 'lastPresentDay' is the last day a present can be opened. A present with 'after' unlocks once that many are opened. Blank or missing 'title' hides the guide.",
+  "updated": "2026-12-19",
+  "title": "Winterfest 2026",
+  "from": "2026-12-17",
+  "until": "2027-01-08",
+  "lastPresentDay": "2027-01-07",
+  "how": "Tap the snowflake at the top of the Fortnite lobby to visit Crackshot's Cabin. You can open one free present a day, and you don't have to play a match.",
+  "presents": [
+    { "id": "snaffle", "name": "Snaffle", "type": "Outfit", "after": 4 },
+    { "id": "tanker", "name": "Tanker", "type": "Outfit", "after": 8 },
+    { "id": "snowbud", "name": "Snowbud", "type": "Sprite", "note": "1,750 Sprite Dust instead if you already have it" },
+    { "id": "winterkit", "name": "Winter Kit Bag", "type": "Back Bling" },
+    { "id": "snowscanner", "name": "Snow Scanner", "type": "Back Bling" },
+    { "id": "snowyravers", "name": "Snowy Ravers", "type": "Pickaxe" },
+    { "id": "peppermint", "name": "Peppermint Thumper", "type": "Pickaxe" },
+    { "id": "herald", "name": "Holiday Herald", "type": "Glider", "note": "plus an Infinite Anchor" },
+    { "id": "roadfaller", "name": "Wintry Roadfaller", "type": "Contrail", "note": "plus an Infinite Anchor" },
+    { "id": "wrappings", "name": "Winter Wrappings", "type": "Wrap", "note": "plus an Infinite Anchor" },
+    { "id": "winterflex", "name": "Winter Flex", "type": "Spray", "note": "plus a Port-a-Crate" },
+    { "id": "walkabout", "name": "Snaffle's Walkabout", "type": "Spray", "note": "plus a Port-a-Crate" },
+    { "id": "deerest", "name": "Deerest Holidays", "type": "Emoticon", "note": "plus a Port-a-Crate" },
+    { "id": "hohoho", "name": "Dynamite Ho Ho Ho + Deck the Wall", "type": "Spray and Jam Track" }
+  ],
+  "dates": [
+    { "date": "2026-12-19", "text": "Infinite Hours, 2-4 PM and 9-11 PM ET. Double XP runs until 9 AM ET on Dec 20." },
+    { "date": "2026-12-24", "text": "Frozen Sprites arrive. Tuff and Rudy leave the Item Shop at 7 PM ET." },
+    { "date": "2026-12-25", "text": "Latest day to open your first present and still get all 14." },
+    { "date": "2027-01-07", "text": "Last day to open presents." },
+    { "date": "2027-01-08", "text": "Winterfest ends." }
+  ],
+  "new": [
+    { "name": "Toy Car", "text": "A tiny car for two. The Infinite one jumps super high and never runs out." },
+    { "name": "Hailstorm", "text": "A rapid-fire ice crossbow that slows whoever it hits." },
+    { "name": "Blizzard Grenade", "text": "Makes a little snowstorm. Nobody inside it can sprint." },
+    { "name": "Chomping Treelights", "text": "Hooks enemies from far away and pulls them in." },
+    { "name": "Presents", "text": "Throw one on the ground to unwrap weapons and items." },
+    { "name": "Post Malone boss", "text": "He is on stage in snowy Barrier Bay. Beat him for a chance at rare loot." },
+    { "name": "Doomsday Island", "text": "The Avengers: Doomsday map in Reload. Find the Cauldron first to become Ultra Doom." }
+  ],
+  "credit": "Based on Epic's v44.10 notes as reported by Vice, Beebom and Output Lag. Dates can change."
+}
