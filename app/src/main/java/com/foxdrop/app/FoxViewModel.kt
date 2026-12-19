@@ -31,6 +31,8 @@ class FoxViewModel(app: Application) : AndroidViewModel(app) {
     /** Starts from the cached copy so the checklist shows at once, even offline. */
     var sprites by mutableStateOf(Load(fox.prefs.remoteSprites?.let { runCatching { SpriteList.parse(it) }.getOrNull() })); private set
 
+    var winterfest by mutableStateOf(fox.prefs.remoteWinterfest?.let { runCatching { Winterfest.parse(it) }.getOrNull() }); private set
+
     var stats by mutableStateOf(Load<PlayerStats>()); private set
     /** Hosted settings (the tip jar link); null until loaded, and it simply stays hidden if that fails. */
     var config by mutableStateOf<AppConfig?>(null); private set
@@ -83,7 +85,13 @@ class FoxViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { status = fetch(status) { api.status() } }
         viewModelScope.launch { refreshEvents() }
         viewModelScope.launch { refreshSprites() }
-        viewModelScope.launch { runCatching { api.appConfig() }.onSuccess { config = it; prefs.setPirateSeason(it.pirateFrom, it.pirateUntil) } }
+        viewModelScope.launch { runCatching { api.appConfig() }.onSuccess { config = it; prefs.setPirateSeason(it.pirateFrom, it.pirateUntil); prefs.setSantaSeason(it.santaFrom, it.santaUntil) } }
+        viewModelScope.launch { refreshWinterfest() }
+    }
+
+    /** The Winterfest guide is an extra: if it can't load, the cached one stays, or it isn't shown. */
+    private suspend fun refreshWinterfest() {
+        runCatching { api.winterfestJson().also { prefs.remoteWinterfest = it } }.onSuccess { winterfest = Winterfest.parse(it) }
     }
 
     private suspend fun refreshSprites() {
@@ -111,7 +119,7 @@ class FoxViewModel(app: Application) : AndroidViewModel(app) {
             Tab.NEW -> fresh = fetch(fresh) { api.newCosmetics() }
             Tab.NEWS -> { news = fetch(news) { api.news() }; game = fetch(game) { api.epicGame() } }
             Tab.STATUS -> status = fetch(status) { api.status() }
-            Tab.EVENTS -> refreshEvents()
+            Tab.EVENTS -> { refreshEvents(); refreshWinterfest() }
             Tab.CHAT -> crew.start()
             Tab.SPRITES -> refreshSprites()
         }

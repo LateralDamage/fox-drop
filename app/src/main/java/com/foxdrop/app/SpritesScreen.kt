@@ -63,6 +63,13 @@ private fun variantColor(id: String) = when (id) {
     "cursed" -> Color(0xFFD65DB1)
     "infinite" -> Color(0xFFF07AD8)
     "outoftime" -> Color(0xFF9D7BFF)
+    "frozen" -> Color(0xFF8FE3FF)
+    "gummy" -> Color(0xFFFF9A9E)
+    "galaxy" -> Color(0xFF8C9BFF)
+    "gem" -> Color(0xFF3FE0C8)
+    "holofoil" -> Color(0xFFD6F5E3)
+    "cube" -> Color(0xFFC66BFF)
+    "quack" -> Color(0xFFFFD21F)
     else -> Sky
 }
 

@@ -20,6 +20,7 @@ const fb = initializeApp({
 const auth = getAuth(fb);
 const db = getFirestore(fb);
 
+const WINTERFEST_URL = 'https://lateraldamage.github.io/fox-drop/winterfest.json';
 const EVENTS_URL = 'https://lateraldamage.github.io/fox-drop/events.json';
 // Hand-kept Sprite list, shared with the Android app (Sprites.kt); progress stays in this browser.
 const SPRITES_URL = 'https://lateraldamage.github.io/fox-drop/sprites.json';
@@ -187,6 +188,8 @@ const state = {
   wishes: store('wishes', []),
   sprites: { value: store('spriteList', null), loading: false, error: null },
   spritesGot: new Set(store('spritesGot', [])),
+  winterfest: store('winterfest', null),
+  presents: new Set(store('presents', [])),
   spritesNeedOnly: false,
 };
 const wishedIds = () => new Set(state.wishes.map((w) => w.id));
@@ -239,8 +242,14 @@ async function loadConfig() {
   } catch { /* offline: the tip jar just stays hidden */ }
 }
 
+// The Winterfest guide (port of Winterfest.kt): an extra, so a failed load keeps the saved copy or shows nothing.
+async function loadWinterfest() {
+  try { state.winterfest = await getJson(WINTERFEST_URL + '?t=' + Math.floor(Date.now() / 60000)); save('winterfest', state.winterfest); render(); } catch { /* keep the saved one */ }
+}
+
 function refreshAll() {
   loadConfig();
+  loadWinterfest();
   fetchInto('shop', loadShop).then(checkWishlist);
   fetchInto('fresh', loadNew);
   fetchInto('news', loadNews);
@@ -656,7 +665,7 @@ function renderWishlist() {
   </div>`;
 }
 
-const SPRITE_COLORS = { base: 'var(--sky)', gold: '#E8C02A', cheat: '#B57BFF', loot: '#4CD18A', bounty: '#FF6B6B', treat: '#FF8A3D', fortune: '#2FD3B5', cursed: '#D65DB1', infinite: '#F07AD8', outoftime: '#9D7BFF' };
+const SPRITE_COLORS = { base: 'var(--sky)', gold: '#E8C02A', cheat: '#B57BFF', loot: '#4CD18A', bounty: '#FF6B6B', treat: '#FF8A3D', fortune: '#2FD3B5', cursed: '#D65DB1', infinite: '#F07AD8', outoftime: '#9D7BFF', frozen: '#8FE3FF', gummy: '#FF9A9E', galaxy: '#8C9BFF', gem: '#3FE0C8', holofoil: '#D6F5E3', cube: '#C66BFF', quack: '#FFD21F' };
 
 function renderSprites() {
   const load = state.sprites;
@@ -730,6 +739,51 @@ function mapDialog() {
   dialog.addEventListener('close', () => dialog.classList.remove('map-dialog'), { once: true });
 }
 
+const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const monthDay = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+function winterfestCard() {
+  const w = state.winterfest, today = localDay();
+  if (!w?.title || today < w.from || today > w.until) return '';
+  const n = w.presents.filter((p) => state.presents.has(p.id)).length;
+  return `<button class="card winterfest" id="winterfest"><span class="row"><b class="grow" style="font-size:20px">❄️ ${esc(w.title)}</b><b style="color:#E8C02A;font-size:18px">🎁 ${n} / ${w.presents.length}</b></span>
+    <span class="small">Free presents until ${monthDay(w.lastPresentDay)}. Click for the presents, dates and new stuff.</span></button>`;
+}
+
+function winterfestDialog() {
+  const body = () => {
+    const w = state.winterfest, today = localDay();
+    const n = w.presents.filter((p) => state.presents.has(p.id)).length, left = w.presents.length - n;
+    const days = Math.max(0, Math.round((new Date(w.lastPresentDay + 'T12:00:00') - new Date(today + 'T12:00:00')) / 86400000) + 1);
+    const pace = left <= 0 ? 'You opened every present! 🎉' : !days ? 'Present days are over.'
+      : days > left ? `${left} to go, ${days} days left. You can miss ${days - left} and still get them all.`
+      : days === left ? `${left} to go, ${days} days left. Open one every day!` : `${days} day${days === 1 ? '' : 's'} left. Pick your favourites!`;
+    const dates = w.dates.filter((d) => d.date >= today);
+    return `<h3>❄️ ${esc(w.title)}</h3><p class="small">${esc(w.how)}</p>
+      <b>🎁 ${n} of ${w.presents.length} opened</b><div class="sprite-bar"><span style="width:${(100 * n) / w.presents.length}%"></span></div>
+      <p class="small" style="color:#8FE3FF">${pace}</p><p class="faint small">Click a present when you've opened it in Fortnite.</p>
+      ${w.presents.map((p) => {
+        const on = state.presents.has(p.id), locked = !on && n < (p.after || 0);
+        return `<button class="present${on ? ' on' : ''}" data-present="${esc(p.id)}" aria-pressed="${on}" ${locked ? 'disabled' : ''}><span>${on ? '✅' : locked ? '🔒' : '🎁'}</span>
+          <span><b>${esc(p.name)}</b><br><span class="faint small">${esc(p.type)}${locked ? ` · open ${p.after - n} more first` : p.note ? ' · ' + esc(p.note) : ''}</span></span></button>`;
+      }).join('')}
+      ${dates.length ? '<h3>📅 Dates to know</h3>' : ''}${dates.map((d) => `<p class="small"><b style="color:var(--orange)">${d.date === today ? 'Today' : monthDay(d.date)}</b> ${esc(d.text)}</p>`).join('')}
+      <h3>✨ New in the game</h3>${w.new.map((x) => `<p class="small"><b style="color:#8FE3FF">${esc(x.name)}</b><br>${esc(x.text)}</p>`).join('')}
+      <p class="faint small">${esc(w.credit)}</p><div class="actions"><button class="btn" data-act="close">Done</button></div>`;
+  };
+  openDialog(body);
+  dialog.onclick = (ev) => {
+    const p = ev.target.closest('[data-present]');
+    if (p) {
+      const id = p.dataset.present, at = dialog.scrollTop;
+      if (!state.presents.delete(id)) state.presents.add(id);
+      save('presents', [...state.presents]);
+      dialog.innerHTML = body(); dialog.scrollTop = at;
+      render();
+    } else if (ev.target.closest('[data-act="close"]')) { dialog.onclick = null; closeDialog(); }
+  };
+}
+
 function renderEvents() {
   const events = allEvents();
   const next = events[0];
@@ -759,6 +813,7 @@ function renderEvents() {
       : '<p class="faint small">No tips waiting. Heard about an event? Add it below and share it with the crew.</p>') : '';
   return `<div class="wrap stack" style="max-width:760px">
     ${problem(state.eventsError)}${hero}
+    ${winterfestCard()}
     ${rest ? header('Coming up') + rest : ''}
     ${tips}
     <button class="btn" id="add-event">＋ Add an event I heard about</button>
@@ -1179,6 +1234,7 @@ function settingsDialog() {
 // ---------- wiring ----------
 
 main.addEventListener('click', (e) => {
+  if (e.target.closest('#winterfest')) { winterfestDialog(); return; }
   const pic = e.target.closest('[data-sprite-gallery]');
   if (pic) { openSpriteGallery(pic.dataset.spriteGallery); return; }
   const chip = e.target.closest('[data-sprite]');

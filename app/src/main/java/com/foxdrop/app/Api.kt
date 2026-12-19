@@ -61,7 +61,7 @@ data class Status(
 }
 
 /** Hosted settings; a blank [tipUrl] keeps the tip jar hidden. [pirateFrom]/[pirateUntil] bound the pirate-season opening fox. */
-data class AppConfig(val tipUrl: String, val tipNote: String, val pirateFrom: String = "", val pirateUntil: String = "")
+data class AppConfig(val tipUrl: String, val tipNote: String, val pirateFrom: String = "", val pirateUntil: String = "", val santaFrom: String = "", val santaUntil: String = "")
 
 /** One mode's totals; winRate is already a percentage (12.5 means 12.5%). */
 data class ModeStats(
@@ -231,7 +231,7 @@ class Api(private val http: OkHttpClient) {
         http.newCall(Request.Builder().url("https://lateraldamage.github.io/fox-drop/config.json?t=${System.currentTimeMillis() / 60000}").build()).execute().use { r ->
             if (!r.isSuccessful) error("HTTP ${r.code} from config.json")
             val o = JSONObject(r.body.string())
-            AppConfig(o.optString("tipUrl").trim(), o.optString("tipNote").trim(), o.optString("pirateFrom").trim(), o.optString("pirateUntil").trim())
+            AppConfig(o.optString("tipUrl").trim(), o.optString("tipNote").trim(), o.optString("pirateFrom").trim(), o.optString("pirateUntil").trim(), o.optString("santaFrom", "2026-12-17").trim(), o.optString("santaUntil", "2027-01-09").trim())
         }
     }
 
@@ -240,6 +240,14 @@ class Api(private val http: OkHttpClient) {
         http.newCall(Request.Builder().url("$SPRITES_URL?t=${System.currentTimeMillis() / 60000}").build()).execute().use { r ->
             if (!r.isSuccessful) error("HTTP ${r.code} from $SPRITES_URL")
             r.body.string().also { SpriteList.parse(it) }
+        }
+    }
+
+    /** The raw winterfest.json text, checked by parsing before anyone caches it. */
+    suspend fun winterfestJson(): String = withContext(Dispatchers.IO) {
+        http.newCall(Request.Builder().url("$WINTERFEST_URL?t=${System.currentTimeMillis() / 60000}").build()).execute().use { r ->
+            if (!r.isSuccessful) error("HTTP ${r.code} from $WINTERFEST_URL")
+            r.body.string().also { Winterfest.parse(it) }
         }
     }
 

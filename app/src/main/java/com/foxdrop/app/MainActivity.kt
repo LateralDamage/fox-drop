@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
                 }
                 Box {
                     FoxDropApp(vm, tab, onTab = { tab = it }, onTestFox = { foxRun = true })
-                    if (foxRun) RunningFoxOverlay(message = "Fox Drop!", pirate = remember(foxRun) { vm.prefs.pirateNow() }, onDone = { foxRun = false })
+                    if (foxRun) RunningFoxOverlay(message = "Fox Drop!", opening = remember(foxRun) { vm.prefs.openingNow() }, onDone = { foxRun = false })
                 }
             }
         }

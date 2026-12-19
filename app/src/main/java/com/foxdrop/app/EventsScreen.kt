@@ -94,6 +94,8 @@ fun EventsScreen(vm: FoxViewModel) {
         val next = events.firstOrNull()
         item { if (next == null) NoEventCard() else HeroCountdown(next, now) }
 
+        vm.winterfest?.takeIf { it.isOn() }?.let { w -> item { WinterfestCard(w, vm.prefs) } }
+
         if (!exact && Build.VERSION.SDK_INT >= 31) item {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF4A2A0A))) {
                 Column(Modifier.padding(14.dp)) {

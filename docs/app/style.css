@@ -177,3 +177,9 @@ dialog.map-dialog { width: min(1000px, calc(100vw - 32px)); }
 .sprite-gallery img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; padding: 6px; box-sizing: border-box;
   background: linear-gradient(color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
 .sprite-gallery figcaption { color: var(--c); font-weight: 700; margin-top: 6px; }
+
+/* Winterfest guide */
+.winterfest { display: flex; flex-direction: column; gap: 4px; width: 100%; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; background: linear-gradient(120deg, #B3202E, #6A1440, #174A6E); }
+.present { display: flex; gap: 12px; align-items: center; width: 100%; margin: 0 0 8px; padding: 9px 12px; border: 0; border-radius: 12px; color: inherit; font: inherit; text-align: left; cursor: pointer; background: rgba(18, 11, 46, 0.6); }
+.present.on { background: #1F6B45; }
+.present:disabled { cursor: default; opacity: 0.7; }

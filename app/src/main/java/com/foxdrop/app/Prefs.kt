@@ -48,6 +48,18 @@ class Prefs(context: Context) {
         val until = moment(sp.getString("pirate_until", "").orEmpty())
         return now >= from && (until == null || now < until)
     }
+    /**
+     * The Santa fox, same rules. The 2026 dates are the defaults, so it plays on the very first open after
+     * the update, before config.json has loaded.
+     */
+    fun setSantaSeason(from: String, until: String) = sp.edit().putString("santa_from", from).putString("santa_until", until).apply()
+    fun santaNow(now: Long = System.currentTimeMillis()): Boolean {
+        val from = moment(sp.getString("santa_from", "2026-12-17").orEmpty()) ?: return false
+        val until = moment(sp.getString("santa_until", "2027-01-09").orEmpty())
+        return now >= from && (until == null || now < until)
+    }
+    /** Which opening the fox plays today. */
+    fun openingNow() = when { santaNow() -> Opening.SANTA; pirateNow() -> Opening.PIRATE; else -> Opening.CHUTE }
     private fun moment(s: String): Long? = if (s.isBlank()) null else
         runCatching { Instant.parse(s).toEpochMilli() }
             .recoverCatching { LocalDate.parse(s).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
@@ -108,6 +120,18 @@ class Prefs(context: Context) {
     /** Sprites Kollin has collected, as "family:variant" keys. */
     private val _sprites = MutableStateFlow(sp.getStringSet("sprites_got", emptySet()) ?: emptySet())
     val spritesGot: StateFlow<Set<String>> = _sprites
+
+    /** The last good winterfest.json, and the ids of the presents Kollin has opened. */
+    var remoteWinterfest: String?
+        get() = sp.getString("remote_winterfest", null)
+        set(v) = sp.edit().putString("remote_winterfest", v).apply()
+    private val _presents = MutableStateFlow(sp.getStringSet("presents_opened", emptySet())!!.toSet())
+    val presentsOpened: StateFlow<Set<String>> = _presents
+    fun setPresents(ids: Set<String>) {
+        _presents.value = ids
+        sp.edit().putStringSet("presents_opened", ids).apply()
+    }
+
     fun toggleSprite(key: String) = setSprites(if (key in _sprites.value) _sprites.value - key else _sprites.value + key)
     fun setSprites(keys: Set<String>) {
         _sprites.value = keys

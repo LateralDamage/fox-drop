@@ -2,6 +2,8 @@ package com.foxdrop.app
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -44,6 +46,9 @@ import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
 
+/** Which fox opens the app. */
+enum class Opening { CHUTE, PIRATE, SANTA }
+
 private const val DROP_MS = 1300L
 private const val LAND_MS = 220L
 private const val RUN_MS = 1100L
@@ -57,22 +62,22 @@ private const val MSAIL_MS = 2300L
 private const val PIRATE_MS = EYE_MS + MDROP_MS + IMPACT_MS + MSAIL_MS
 private const val FADE_MS = 250L
 
-private val Orange = Color(0xFFF26B1D)
-private val DarkOrange = Color(0xFFC94F0E)
-private val Cream = Color(0xFFFFF4E6)
-private val Sock = Color(0xFF3A1A0C)
+internal val Orange = Color(0xFFF26B1D)
+internal val DarkOrange = Color(0xFFC94F0E)
+internal val Cream = Color(0xFFFFF4E6)
+internal val Sock = Color(0xFF3A1A0C)
 private val Straw = Color(0xFFE8C25A)
 private val StrawDark = Color(0xFFB8902F)
 private val HatBand = Color(0xFFD62828)
 private val Hull = Color(0xFF6B3D1F)
 private val HullDark = Color(0xFF4A2712)
-private val Gold = Color(0xFFE8C02A)
+internal val Gold = Color(0xFFE8C02A)
 private val Porthole = Color(0xFF24140A)
 private val Flag = Color(0xFF3A3848)
 private val FarSea = Color(0xFF10285A)
 private val SeaTop = Color(0xFF2A5C9A)
 private val Paper = Color(0xFFF7F0DF)
-private val Ink = Color(0xFF15111A)
+internal val Ink = Color(0xFF15111A)
 private val Burst = Color(0xFFFFDDB0)
 private val MangaFarSea = Color(0xFF3B5B8C)
 private val MangaSea = Color(0xFF1E3358)
@@ -81,29 +86,35 @@ private val MangaDeepSea = Color(0xFF13223D)
 /**
  * Plays when the app opens or Kollin taps a notification: a fox parachutes in, lands and sprints
  * off the screen, then [onDone] fires and the app shows the tab the alert was about. Tapping skips it.
- * With [pirate] (pirate season, see Prefs.pirateNow) it plays the manga version: straw hat, a dive onto a ship, ドン!!
+ * [opening] (see Prefs.openingNow) swaps in a seasonal one: the manga pirate fox, or the Santa fox in SantaFox.kt.
  */
 @Composable
-fun RunningFoxOverlay(message: String, pirate: Boolean = false, onDone: () -> Unit) {
+fun RunningFoxOverlay(message: String, opening: Opening = Opening.CHUTE, onDone: () -> Unit) {
+    val pirate = opening == Opening.PIRATE
+    val total = when (opening) { Opening.SANTA -> SANTA_MS; Opening.PIRATE -> PIRATE_MS; Opening.CHUTE -> TOTAL_MS }
     // Timed off the frame clock by hand rather than with Animatable: Compose animations obey the
     // system animation scale, and with "Remove animations" on they finish instantly and the fox never shows.
     var elapsed by remember { mutableLongStateOf(0L) }
     val tm = rememberTextMeasurer()
     LaunchedEffect(Unit) {
         val start = withFrameMillis { it }
-        while (elapsed < (if (pirate) PIRATE_MS else TOTAL_MS) + FADE_MS) {
+        while (elapsed < total + FADE_MS) {
             elapsed = withFrameMillis { it } - start
         }
         onDone()
     }
-    val total = if (pirate) PIRATE_MS else TOTAL_MS
     val ms = elapsed.coerceAtMost(total).toFloat()
     val fade = 1f - ((elapsed - total).toFloat() / FADE_MS).coerceIn(0f, 1f)
     Box(
-        Modifier.fillMaxSize().alpha(fade).background(Night),
+        Modifier.fillMaxSize().alpha(fade).background(Night)
+            .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDone),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
+            if (opening == Opening.SANTA) {
+                drawSantaOpening(ms, elapsed.toFloat(), tm)
+                return@Canvas
+            }
             val scale = size.width / 420f
             val ground = size.height * 0.55f
             val landX = size.width * 0.38f
@@ -159,7 +170,7 @@ fun RunningFoxOverlay(message: String, pirate: Boolean = false, onDone: () -> Un
                 }
             }
         }
-        if (!pirate) Text(
+        if (opening == Opening.CHUTE) Text(
             message,
             color = Color.White,
             fontSize = 26.sp,
@@ -195,7 +206,7 @@ private fun DrawScope.drawChute(s: Float, alpha: Float) {
 }
 
 /** A side-on fox facing right, origin at the middle of its body. [swingAmp] is how far the legs swing, in degrees. */
-private fun DrawScope.drawFox(s: Float, phase: Float, swingAmp: Float = 38f, hat: Boolean = false) {
+internal fun DrawScope.drawFox(s: Float, phase: Float, swingAmp: Float = 38f, hat: Boolean = false) {
     fun p(x: Float, y: Float) = Offset(x * s, y * s)
 
     // Legs: the far pair first so the body covers their tops. Diagonal pairs move together (a trot).
@@ -438,15 +449,15 @@ private fun DrawScope.drawMangaEye(s: Float) {
     drawLine(Ink, p(49f, -34.5f), p(68f, -30.5f), 2.6f * s, StrokeCap.Round)
 }
 
-private fun rnd(i: Int): Float {
+internal fun rnd(i: Int): Float {
     val x = sin(i * 12.9898f + 78.233f) * 43758.547f
     return x - floor(x)
 }
 
-private fun jitter(seed: Int, amp: Float) = Offset((rnd(seed * 2) - 0.5f) * 2f * amp, (rnd(seed * 2 + 1) - 0.5f) * 2f * amp)
+internal fun jitter(seed: Int, amp: Float) = Offset((rnd(seed * 2) - 0.5f) * 2f * amp, (rnd(seed * 2 + 1) - 0.5f) * 2f * amp)
 
 /** Overshoot for a slammed-in word: starts big, punches past 1, settles. [k] runs 0..1. */
-private fun pop(k: Float) = if (k >= 1f) 1f else 1f + 1.4f * (1f - k) * (1f - k) * (1f - k) - 0.14f * sin(k * PI.toFloat())
+internal fun pop(k: Float) = if (k >= 1f) 1f else 1f + 1.4f * (1f - k) * (1f - k) * (1f - k) - 0.14f * sin(k * PI.toFloat())
 
 /** Thin wedges converging on [c], starting a jittered [inner] radius out; [seed] reshuffles them. */
 private fun DrawScope.radialLines(c: Offset, inner: Float, count: Int, seed: Int, color: Color) {
@@ -501,7 +512,7 @@ private fun DrawScope.sunburst(c: Offset, deg: Float, color: Color) {
 }
 
 /** A jagged impact star with [points] spikes; [seed] wobbles the spike lengths frame to frame. */
-private fun DrawScope.spikyStar(c: Offset, outer: Float, inner: Float, points: Int, color: Color, seed: Int) {
+internal fun DrawScope.spikyStar(c: Offset, outer: Float, inner: Float, points: Int, color: Color, seed: Int) {
     val step = PI.toFloat() / points
     val path = Path()
     for (i in 0 until points * 2) {
@@ -516,7 +527,7 @@ private fun DrawScope.spikyStar(c: Offset, outer: Float, inner: Float, points: I
 }
 
 /** A four-point glint with an ink edge. */
-private fun DrawScope.sparkle(c: Offset, r: Float, deg: Float) {
+internal fun DrawScope.sparkle(c: Offset, r: Float, deg: Float) {
     if (r <= 0f) return
     val path = Path().apply {
         moveTo(0f, -r); lineTo(r * 0.18f, -r * 0.18f); lineTo(r, 0f); lineTo(r * 0.18f, r * 0.18f)
@@ -547,7 +558,7 @@ private fun DrawScope.drawFoam(s: Float, y: Float, phase: Float, amp: Float) {
  * Manga lettering: [text] centred on [c] at [px] pixels, turned [deg] and scaled by [scale], filled with
  * [fill] inside a thick [ink] edge. [halo] adds an outer white edge so it reads on anything.
  */
-private fun DrawScope.sfx(
+internal fun DrawScope.sfx(
     tm: TextMeasurer, text: String, c: Offset, px: Float, deg: Float, scale: Float,
     fill: Color, ink: Color, alpha: Float = 1f, halo: Boolean = false,
 ) {
@@ -590,7 +601,7 @@ private fun DrawScope.drawWave(s: Float, y: Float, phase: Float, amp: Float, col
 }
 
 /** A closed shape through x,y pairs in fox units, shifted down by [dy]. */
-private fun shape(s: Float, dy: Float, vararg xy: Float) = Path().apply {
+internal fun shape(s: Float, dy: Float, vararg xy: Float) = Path().apply {
     moveTo(xy[0] * s, (xy[1] + dy) * s)
     for (i in 2 until xy.size step 2) lineTo(xy[i] * s, (xy[i + 1] + dy) * s)
     close()
