@@ -1,6 +1,6 @@
 {
   "season": "Chapter 8: Infinite",
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "credit": "Sprite pictures via spritechecklist.org. Sprites are made by Epic Games.",
   "variants": [
     {
@@ -65,11 +65,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "nox",
@@ -101,11 +99,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "fixem",
@@ -119,11 +115,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "dirk",
@@ -137,11 +131,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "maddival",
@@ -155,11 +147,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "specks",
@@ -173,11 +163,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "burdie",
@@ -191,11 +179,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "durrry",
@@ -209,11 +195,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "cammo",
@@ -227,11 +211,9 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
-      ],
-      "soon": {
-        "frozen": "2026-12-24"
-      }
+        "infinite",
+        "frozen"
+      ]
     },
     {
       "id": "water",
@@ -391,14 +373,12 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
+        "infinite",
+        "frozen"
       ],
       "imgs": {
         "infinite": "sprites/pepp-infinite.webp",
         "frozen": "sprites/pepp-frozen.webp"
-      },
-      "soon": {
-        "frozen": "2026-12-24"
       }
     },
     {
@@ -409,14 +389,12 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
+        "infinite",
+        "frozen"
       ],
       "imgs": {
         "infinite": "sprites/chiri-infinite.webp",
         "frozen": "sprites/chiri-frozen.webp"
-      },
-      "soon": {
-        "frozen": "2026-12-24"
       }
     },
     {
@@ -427,14 +405,12 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
+        "infinite",
+        "frozen"
       ],
       "imgs": {
         "infinite": "sprites/snowbud-infinite.webp",
         "frozen": "sprites/snowbud-frozen.webp"
-      },
-      "soon": {
-        "frozen": "2026-12-24"
       }
     },
     {
@@ -445,14 +421,12 @@
       "where": "Sprite Chests and other loot, or a buried chest from a Sprite Locator Gizmo",
       "variants": [
         "base",
-        "infinite"
+        "infinite",
+        "frozen"
       ],
       "imgs": {
         "infinite": "sprites/glitch-infinite.webp",
         "frozen": "sprites/glitch-frozen.webp"
-      },
-      "soon": {
-        "frozen": "2026-12-24"
       }
     }
   ],
